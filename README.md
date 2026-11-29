@@ -1,50 +1,26 @@
-# Genius Game
+# Genius – color sequence memory game
 
+Desktop memory game in which the player repeats an ever-growing sequence of colors (similar to the classic "Simon"). Built with Python, PyQt5 and pygame.
 
-### Requisitos
-- Miniconda (versão mini do Anaconda)
-- Python 3.5/3.6
-- Pacotes Python:
-    - PyQT5
-    - PyGame
+> **Context:** group project developed at UFRGS in 2018/1.
 
-### Instalação (WINDOWS)
-***1)*** Baixe aqui o [Miniconda](https://conda.io/miniconda.html). 
+## Features
+- Power button, four colored buttons with light and sound feedback, and a random sequence that grows each round.
+- Six selectable sound sets (settings button) and a mute button.
+- Local top-10 ranking stored in `src/ranking/top10.txt`.
 
-***2)*** Ao instalar, guarde o local de instalação e MARQUE as caixas de seleção `Add Anaconda to my PATH environment variable` e `Register Anaconda as my default Python 3.6`
+## Running
+Originally developed with Python 3.5/3.6. The commands below were not re-tested after the migration from the original Miniconda/Windows instructions.
 
-***3)*** Teste se ocorreu tudo certo, abrindo o prompt de comando e digitando:
 ```sh
-$ conda --version
-```
-Caso o resultado seja a versão do programa instalado , então a instalação deu certo.
-
-***4)*** Crie um ambiente novo
-```sh
-$ conda create -n genius python=3.6
-```
-Caso prompt peça para confirmar a instalação, digite SIM/YES
-
-***5)*** Instale os seguintes pacotes
-```sh
-$ conda install pyqt
-$ conda -c cogsci pygame
-```
-Caso o terminal peça para confirmar a instalação, digite SIM/YES
-
-***6)*** Ative o ambiente criado
-```sh
-$ activate genius
-```
-Repare que o terminal deve ficar da seguinte forma:
-```sh
-(genius) $
+pip install PyQt5 pygame
+python genius.py
 ```
 
-***7)*** Entre na pasta onde está localizado o arquivo genius.py e execute o comando abaixo:
-```sh
-(genius) $ python genius.py
-```
+Run from the repository root, since assets are loaded with relative paths such as `src/sounds/...`.
 
-Nesse momento, o programa deve abrir normalmente e você poderá iniciar o jogo.
-
+## Known limitations
+- Not re-tested since 2018; there are no automated tests. The code passes a Python 3.11 syntax check, but a full run has not been verified.
+- Assets and the ranking file are loaded with relative paths, so the game must be started from the repository root.
+- The ranking file is rewritten by the game when a score enters the top 10.
+- Code identifiers, comments and commit messages are in Portuguese; the original history was kept unchanged.
